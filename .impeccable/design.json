@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T03:12:38.6066715Z",
+  "title": "Design System: Local Organizer",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Working Teal",
+        "canonical": "#28737c"
+      },
+      "workspace": {
+        "role": "neutral",
+        "displayName": "Workspace Gray",
+        "canonical": "#f2f4f5"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "canonical": "#ffffff"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#202b30"
+      },
+      "category-orange": {
+        "role": "secondary",
+        "displayName": "Archive Orange",
+        "canonical": "#c35c28"
+      },
+      "category-yellow": {
+        "role": "secondary",
+        "displayName": "Image Yellow",
+        "canonical": "#d3b52d"
+      },
+      "category-green": {
+        "role": "secondary",
+        "displayName": "Document Green",
+        "canonical": "#638248"
+      },
+      "category-blue": {
+        "role": "secondary",
+        "displayName": "Video Blue",
+        "canonical": "#4658a3"
+      },
+      "category-violet": {
+        "role": "secondary",
+        "displayName": "Audio Violet",
+        "canonical": "#684a82"
+      },
+      "category-sienna": {
+        "role": "secondary",
+        "displayName": "Code Sienna",
+        "canonical": "#8d563a"
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Primary page task and section headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Explanations, navigation, and supporting interface copy."
+      }
+    },
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Use for the main folder and move actions.",
+      "html": "<button class=\"button button-primary\">Choose a folder</button>",
+      "css": ".button-primary { min-height: 42px; padding: 9px 15px; border: 1px solid transparent; border-radius: 2px; background: #28737c; color: #fff; font: 650 14px \"Segoe UI\", Arial, sans-serif; } .button-primary:hover:not(:disabled) { background: #1f626a; } :focus-visible { outline: 3px solid #1d5d68; outline-offset: 3px; }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "Search filenames within the selected folder.",
+      "html": "<label class=\"search\"><input type=\"search\" placeholder=\"Search file names\"></label>",
+      "css": ".search { display: flex; align-items: center; gap: 9px; padding: 9px 11px; border: 1px solid #aeb9bc; background: #fff; } .search input { min-width: 0; border: 0; color: #202b30; background: transparent; font: 14px \"Segoe UI\", Arial, sans-serif; }"
+    },
+    {
+      "name": "Category Tab",
+      "kind": "nav",
+      "description": "Filter the file table by file-type category.",
+      "html": "<button class=\"category-tab\" aria-selected=\"true\">All files <span class=\"tab-count\">0</span></button>",
+      "css": ".category-tab { min-height: 41px; padding: 9px 14px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: #34464a; white-space: nowrap; font: 13px \"Segoe UI\", Arial, sans-serif; } .category-tab[aria-selected=\"true\"] { min-height: 53px; padding-bottom: 14px; border-bottom-color: #2e444a; background: #2e444a; color: #fff; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Private File Index",
+    "overview": "Local Organizer feels like a carefully kept reference manual: calm, precise, and quietly capable. Cool paper-like surfaces and restrained category colors keep file suggestions scannable, while familiar tabs and a table make each proposed move legible before the user acts. Clear borders, direct labels, and ordinary controls support a private, transparent, user-approved workflow.",
+    "keyCharacteristics": [
+      "A catalog-like workspace, not an automatic sorting dashboard.",
+      "Teal identifies the main action; category colors organize file groups.",
+      "Flat surfaces and crisp borders keep controls easy to scan."
+    ],
+    "rules": [
+      {
+        "name": "The Action Accent Rule",
+        "body": "Reserve Working Teal for primary actions and selected navigation; category colors identify categories rather than general-purpose controls.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do keep folder scope and local-only handling visible.",
+      "Do explain suggestions and require approval before moving files.",
+      "Do use borders and tonal surfaces to express structure."
+    ],
+    "donts": [
+      "Don't imply that file contents are inspected or uploaded.",
+      "Don't make sorting automatic or opaque.",
+      "Don't use shadows or rounded card stacks as substitutes for hierarchy."
+    ]
+  }
+}

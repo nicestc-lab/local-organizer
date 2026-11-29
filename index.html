@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:,">
+  <title>Local Organizer</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Local Organizer home">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M5 8.5h8l2.4 3H27v12H5z" fill="none" stroke="currentColor" stroke-width="2"></path>
+        <path d="M8.5 17h15M8.5 21h9" fill="none" stroke="currentColor" stroke-width="1.7"></path>
+      </svg>
+      <span>Local Organizer</span>
+    </a>
+    <nav class="topnav" aria-label="Main navigation">
+      <a class="current" href="#review">Review files</a>
+      <a href="#rules">Sorting rules</a>
+    </nav>
+    <div class="privacy"><span class="privacy-dot"></span>On this computer only</div>
+  </header>
+
+  <main>
+    <section class="intro" id="review">
+      <div>
+        <h1>Review suggested moves</h1>
+        <p>Sort by clear file-type rules. Nothing moves until you approve it.</p>
+      </div>
+      <button class="button button-primary" id="choose-folder" type="button">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h5l1.5 2H17v8H3z" fill="none" stroke="currentColor" stroke-width="1.6"></path><path d="M10 10v4m-2-2h4" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg>
+        Choose a folder
+      </button>
+    </section>
+
+    <section class="folder-line" aria-label="Selected folder">
+      <span class="folder-label">FOLDER</span>
+      <span id="folder-name" class="folder-name">No folder selected</span>
+      <span class="scope-note">Scans files directly inside this folder only</span>
+    </section>
+
+    <section class="notice" id="browser-notice" role="status" hidden></section>
+    <section class="notice notice-error" id="error-notice" role="alert" hidden></section>
+
+    <section class="organizer" aria-label="File review">
+      <div class="tab-strip">
+        <div class="tabs" id="category-tabs" role="tablist" aria-label="File categories"></div>
+      </div>
+
+      <div class="table-toolbar">
+        <label class="search">
+          <span class="sr-only">Search file names</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="m13 13 4 4" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg>
+          <input id="search" type="search" placeholder="Search file names" autocomplete="off" disabled>
+        </label>
+        <div class="table-tools">
+          <span id="visible-count" class="visible-count">Choose a folder to start</span>
+          <button class="button button-text" id="rescan" type="button" disabled>Scan again</button>
+        </div>
+      </div>
+
+      <div id="empty-state" class="empty-state">
+        <h2 id="empty-title">Start with a folder</h2>
+        <p id="empty-copy">Choose a folder to see file names, sizes, and rule-based destination suggestions. File contents are not read.</p>
+      </div>
+
+      <div id="table-wrap" class="table-wrap" hidden>
+        <table>
+          <thead>
+            <tr>
+              <th class="select-column"><input id="select-visible" type="checkbox" aria-label="Select all eligible visible files" disabled></th>
+              <th scope="col">FILE NAME</th>
+              <th scope="col">SUGGESTED DESTINATION</th>
+              <th scope="col">WHY</th>
+              <th scope="col" class="size-column">SIZE</th>
+              <th scope="col">STATUS</th>
+            </tr>
+          </thead>
+          <tbody id="file-rows"></tbody>
+        </table>
+        <div id="no-results" class="no-results" hidden>No files match this search.</div>
+      </div>
+    </section>
+
+    <section class="rules" id="rules">
+      <div class="rules-heading">
+        <h2>Rules in use</h2>
+        <p>Suggestions use file extensions and never inspect file contents.</p>
+      </div>
+      <div class="rules-list" id="rules-list"></div>
+    </section>
+  </main>
+
+  <footer class="actionbar">
+    <div>
+      <strong id="selection-count">No files selected</strong>
+      <span id="action-hint">Choose a folder to preview suggested moves.</span>
+    </div>
+    <button class="button button-primary" id="apply-moves" type="button" disabled>Review and apply moves</button>
+  </footer>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title">Apply these moves?</h2>
+      <p id="confirm-copy"></p>
+      <p class="dialog-note">Files are moved within the selected folder. Existing names are not replaced.</p>
+      <div class="dialog-actions">
+        <button class="button button-secondary" value="cancel">Go back</button>
+        <button class="button button-primary" id="confirm-apply" value="apply">Move selected files</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="live-status" class="sr-only" role="status" aria-live="polite"></div>
+</body>
+</html>
